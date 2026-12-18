@@ -1,0 +1,25 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import './style.css';
+
+const projects = [
+  { no: '01', type: 'Application · Team project', title: 'Together Culture Application', text: 'A cultural exchange application developed with a team of five. Contributed wireframes, app features, and a MySQL database for profiles, events, and forum posts.', tags: ['C#', 'Visual Studio 2022', 'MySQL', 'Figma'] },
+  { no: '02', type: 'Application · Prototype', title: 'SQL Code Analysis Dashboard', text: 'A Java OOP prototype exploring SQL code health and issue resolution, designed and tested from pseudocode and class-based structure.', tags: ['Java', 'OOP', 'SQL', 'Figma'] },
+  { no: '03', type: 'Mobile application', title: 'FitForge', text: 'A fitness app project exploring account registration, sign-in, navigation, and user data management in a modern mobile development workflow.', tags: ['React Native', 'Expo', 'Firebase'] },
+  { no: '04', type: 'Desktop application', title: 'GrafPack', text: 'A 2D drawing application built as a practical exercise in graphics programming and desktop interface development.', tags: ['C#', 'Windows Forms', 'Computer Graphics'] },
+];
+
+function App() {
+  return <>
+    <header><nav className="nav wrap" aria-label="Main navigation"><a className="brand" href="#top">MP<span>.</span></a><div className="navlinks"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav></header>
+    <main id="top">
+      <div className="wrap hero"><div><div className="eyebrow">Computer Science Graduate · United Kingdom</div><h1>Building useful software, one thoughtful detail at a time.</h1><p className="intro">I’m Mitesh, a Computer Science Engineering graduate interested in software quality, application development, and the practical work that makes technology reliable and easy to use.</p><div className="actions"><a className="button" href="#projects">Explore my projects</a><a className="button outline" href="#contact">Get in touch</a></div></div><aside className="hero-card"><span className="tag">Current direction</span><h2>Software quality & automation</h2><p>Bringing structure to testing, clear reporting, and dependable software.</p><div className="availability"><i/> Open to technology opportunities</div></aside></div>
+      <section id="projects"><div className="wrap"><div className="sectionhead"><h2>Selected projects</h2><p>University and personal work across application development, databases, and software design.</p></div><div className="projects">{projects.map(p=><article className="project" key={p.no}><div className="projecttop"><span>{p.type}</span><span>{p.no}</span></div><h3>{p.title}</h3><p>{p.text}</p><div className="chips">{p.tags.map(t=><span className="chip" key={t}>{t}</span>)}</div></article>)}</div></div></section>
+      <section><div className="wrap"><div className="sectionhead"><h2>What I bring</h2><p>Technical fundamentals, hands-on project work, and experience working with people in a busy environment.</p></div><div className="skills"><article><h3>Development</h3><p>Python, Java, C#, SQL, React Native, Expo, and software engineering fundamentals.</p></article><article><h3>Databases & systems</h3><p>Relational database design, MySQL, data modelling, operating systems, and networking foundations.</p></article><article><h3>Communication</h3><p>UK hospitality experience with teamwork, multitasking, organisation, and customer communication.</p></article></div></div></section>
+      <section id="about"><div className="wrap about"><div><div className="eyebrow">A little about me</div><h2>Curious by nature. Practical by choice.</h2></div><div><p className="aboutcopy">I studied Computer Science Engineering at Anglia Ruskin University. My project experience includes building a team application, designing its database, and creating a Java prototype for SQL code analysis. I’m now building a focused path into technology and growing my software testing and automation skills.</p><div className="principles"><div>Clear communication and work I can explain simply.</div><div>Understanding how systems behave, including edge cases.</div><div>Practical skills built through finished, shareable work.</div></div></div></div></section>
+      <section id="contact"><div className="wrap contact"><div><h2>Let’s talk about technology and good work.</h2><p>For opportunities, collaboration, or a conversation about my projects.</p></div><div className="contactactions"><a className="button white" href="mailto:patelmitesh1288@gmail.com">Email me</a><a href="tel:+447440187406">+44 7440 187406</a></div></div><div className="wrap profilelinks"><a href="https://github.com/mitesh2512" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/miteshpatel2512" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></section>
+    </main><footer><div className="wrap">© {new Date().getFullYear()} Mitesh Patel · <a href="mailto:patelmitesh1288@gmail.com">patelmitesh1288@gmail.com</a></div></footer>
+  </>;
+}
+
+createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);

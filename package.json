@@ -1,0 +1,10 @@
+{
+  "name": "mitesh-portfolio",
+  "private": true,
+  "workspaces": ["web", "mobile"],
+  "scripts": {
+    "dev:web": "pnpm -C web run dev",
+    "build:web": "pnpm -C web run build",
+    "dev:mobile": "pnpm -C mobile run start"
+  }
+}
